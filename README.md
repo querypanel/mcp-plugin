@@ -59,16 +59,15 @@ query sessions.
 - Setup reference: https://querypanel.io/auth.md
 - Privacy policy: https://querypanel.io/legal/privacy
 - Support: csaba.ivancza@querypanel.io
+- License: [MIT](LICENSE)
 
-## Local package validation
+## Package contents
 
-Cursor can load this package from a checkout under `~/.cursor/plugins/local`. The repository-level marketplace manifest points to this directory:
+This repository contains only the Marketplace connector for the hosted QueryPanel MCP server; it does not include the server implementation. The package root includes:
 
 ```text
-querypanel-mono/
-├── .cursor-plugin/marketplace.json
-└── mcp/marketplace/
-    ├── .cursor-plugin/plugin.json
-    ├── assets/querypanel.svg
-    └── mcp.json
+├── .cursor-plugin/plugin.json
+├── assets/querypanel.svg
+├── mcp.json
+└── README.md
 ```
