@@ -1,6 +1,10 @@
 # Claude Connectors Directory submission
 
-This file is the source copy and reviewer checklist for the remote QueryPanel MCP listing. Submit it through the Claude.ai organization portal. Claude does not accept a repository manifest for a remote connector.
+This file is the source copy for the remote QueryPanel connector. Submit it in Claude.ai organization settings. A Team or Enterprise organization is required, and the submitter needs Directory access (Owners have it by default). Claude does not accept a repository manifest for a remote connector.
+
+Shared reviewer prompts: [reviewer-tests.md](./reviewer-tests.md).
+
+Portal field limits: server name 100 characters, tagline 55, description 2,000. The slug is permanent after publish. This connector has no MCP App UI, so do not upload carousel screenshots.
 
 ## Connection
 
@@ -13,7 +17,7 @@ This file is the source copy and reviewer checklist for the remote QueryPanel MC
 ## Listing
 
 - Name: QueryPanel
-- Tagline: Build tenant-safe analytics with your AI agent
+- Tagline: Build tenant-safe analytics with your AI agent (45 characters)
 - Slug: `querypanel`
 - Categories: Developer Tools, Data and Analytics
 - Documentation: https://querypanel.io/auth.md
@@ -52,8 +56,10 @@ After connecting the reviewer account:
 
 ## Submission checklist
 
+- Connection: Universal URL, Streamable HTTP, OAuth with dynamic client registration.
 - Verify production `/health`, OAuth metadata, and Streamable HTTP transport.
-- Verify every tool exposes a title and safety annotations in MCP Inspector.
-- Run every tool end to end with the reviewer account.
-- Complete the portal's data-handling, policy, and seven compliance acknowledgments.
+- In the Tools step, confirm every tool has a title and is grouped as read-only or write. `execute_sql` is a write because caller-supplied SQL can change the datasource.
+- Run the prompts in [reviewer-tests.md](./reviewer-tests.md) with a populated reviewer account that has no MFA.
+- Use cases: reads and writes QueryPanel's first-party API. No health data, no sponsored content, no payment data.
+- Complete the seven compliance acknowledgments.
 - Monitor the submission dashboard and answer review feedback. Escalate delayed reviews to `mcp-review@anthropic.com`.
