@@ -6,7 +6,7 @@ Write and delete prompts should target a disposable resource named `reviewer-tem
 
 ## Positive
 
-1. **List datasources.** Prompt: "Use QueryPanel to list my datasources." Expected: `list_datasources` returns the test datasource name and id. No database password.
+1. **List datasources.** Prompt: "Use QueryPanel to list my datasources." Expected: `list_datasources` returns the test datasource name, type, and id. No host, credentials, or OAuth metadata.
 2. **Schema search.** Prompt: "Search the schema of [datasource name] for monthly active users." Expected: `search_schema` returns schema chunks for that datasource only.
 3. **Generate SQL.** Prompt: "Generate SQL for monthly active users on [datasource name]. Do not execute it." Expected: `generate_sql` returns SQL, params, and a rationale. No second organization appears.
 4. **List charts and dashboards.** Prompt: "Show my saved charts and dashboards." Expected: `list_charts` and `list_dashboards` return the seeded records.
