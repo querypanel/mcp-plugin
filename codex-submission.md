@@ -38,7 +38,7 @@ Authorization-server metadata advertises `email` and `profile` and omits `openid
 | Website | https://querypanel.io |
 | Privacy | https://querypanel.io/legal/privacy |
 | Terms | https://querypanel.io/legal/terms |
-| Support | https://querypanel.io/auth.md |
+| Support | https://querypanel.io/support |
 
 Short description is 27 characters. The portal limit is 30.
 
