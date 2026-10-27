@@ -56,7 +56,7 @@ The workspace identity comes from the validated OAuth token, so tool arguments c
 
 ## Tool annotations
 
-Scan Tools copies the live server. Every tool sends `openWorldHint: false` because it stays inside the signed-in workspace. `readOnlyHint: true` is only on list, get, search, and generate tools. `destructiveHint: true` is on delete tools (including `delete_alert`, which also requires `confirm: true`) and on `execute_sql`, because caller-supplied SQL can change the customer database. Justifications in the form must match those values.
+Scan Tools copies the live server. Every tool sends `openWorldHint: false` because it stays inside the signed-in workspace. `readOnlyHint: true` is only on list, get, search, and generate tools (including `list_alert_recipients`, which lists organization members that may receive alerts; alert recipients are restricted to organization members). `destructiveHint: true` is on delete tools (including `delete_alert`, which also requires `confirm: true`) and on `execute_sql`, because caller-supplied SQL can change the customer database. Justifications in the form must match those values.
 
 ## Tests and release notes
 
