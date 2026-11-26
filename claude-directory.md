@@ -33,6 +33,17 @@ QueryPanel lets your AI agent configure analytics for a SaaS product without byp
 
 The connector is designed for product and engineering teams building customer-facing analytics. Use `init_sdk` to scaffold QueryPanel's headful embed or headless Node SDK, then use the schema and chart tools to build analytics workflows. The server takes the workspace identity from the validated OAuth token, so tool arguments cannot switch organizations. Database credentials and private SDK keys are never returned by read tools.
 
+## Skill: build a Claude dashboard
+
+The plugin package also ships the `claude-dashboard` skill
+([`skills/claude-dashboard/SKILL.md`](./skills/claude-dashboard/SKILL.md)). It guides Claude to
+build a live dashboard on QueryPanel data: pick the datasource, read `list_glossary` and
+`list_gold_sql` before writing SQL, agree 3–6 metrics with the user, run and sanity-check each
+query with `execute_sql`, offer to save new definitions with `train_glossary` / `train_gold_sql`,
+bind every dataset live to the QueryPanel connector with a short definitions section, and explain
+sharing (each viewer needs their own QueryPanel connection, or the owner shares theirs). The
+remote connector listing itself carries no skills; users get the skill by installing the plugin.
+
 ## Use cases and data handling
 
 - Configure an existing QueryPanel workspace and scaffold an SDK integration.

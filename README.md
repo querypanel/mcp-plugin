@@ -71,5 +71,6 @@ This repository contains only the Marketplace connector for the hosted QueryPane
 ├── .mcp.json
 ├── assets/querypanel.svg
 ├── mcp.json
+├── skills/claude-dashboard/SKILL.md
 └── README.md
 ```
