@@ -36,13 +36,9 @@ The connector is designed for product and engineering teams building customer-fa
 ## Skill: build a Claude dashboard
 
 The plugin package also ships the `claude-dashboard` skill
-([`skills/claude-dashboard/SKILL.md`](./skills/claude-dashboard/SKILL.md)). It guides Claude to
-build a live dashboard on QueryPanel data: pick the datasource, read `list_glossary` and
-`list_gold_sql` before writing SQL, agree 3–6 metrics with the user, run and sanity-check each
-query with `execute_sql`, offer to save new definitions with `train_glossary` / `train_gold_sql`,
-bind every dataset live to the QueryPanel connector with a short definitions section, and explain
-sharing (each viewer needs their own QueryPanel connection, or the owner shares theirs). The
-remote connector listing itself carries no skills; users get the skill by installing the plugin.
+([`skills/claude-dashboard/SKILL.md`](./skills/claude-dashboard/SKILL.md)): it builds a live
+dashboard from the organization's glossary and gold SQL, with every dataset bound to `execute_sql`.
+The remote connector listing itself carries no skills; users get the skill by installing the plugin.
 
 ## Use cases and data handling
 
