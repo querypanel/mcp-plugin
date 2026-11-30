@@ -1,7 +1,7 @@
 {
   "name": "querypanel",
   "displayName": "QueryPanel",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Configure QueryPanel and build customer-facing analytics with OAuth.",
   "author": {
     "name": "QueryPanel",
