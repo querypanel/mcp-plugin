@@ -34,6 +34,35 @@ Then run `/mcp`, select **querypanel**, and sign in to approve the QueryPanel OA
 
 On claude.ai and Claude Desktop, add **QueryPanel** from the connectors directory instead.
 
+## Configuration
+
+Any MCP client that supports remote servers with OAuth can connect directly:
+
+```json
+{
+  "mcpServers": {
+    "querypanel": {
+      "type": "http",
+      "url": "https://mcp.querypanel.io/mcp"
+    }
+  }
+}
+```
+
+The client opens the QueryPanel sign-in on first use. No API key or database password goes in the config.
+
+## Tools
+
+Write and delete tools are annotated, so clients ask before running them.
+
+- **Datasources and schema:** `list_datasources`, `get_datasource`, `create_datasource`, `update_datasource`, `delete_datasource`, `test_datasource`, `sync_schema`, `search_schema`, `list_schema_tables`, `list_schema_chunks`, `list_schema_snapshots`, `delete_schema_snapshot`
+- **Business knowledge:** `annotate_schema`, `list_annotations`, `delete_annotation`, `train_glossary`, `list_glossary`, `train_gold_sql`, `list_gold_sql`, `update_knowledge_chunk`, `delete_knowledge_chunk`, `reembed_knowledge`
+- **SQL:** `generate_sql`, `execute_sql`, `get_sql_quality`, `mark_query_executed`, `list_sessions`, `get_session`, `delete_session`
+- **Charts and dashboards:** `save_chart`, `list_charts`, `get_chart`, `update_chart`, `delete_chart`, `list_dashboards`, `get_dashboard`, `create_dashboard`, `update_dashboard`, `set_dashboard_status`, `delete_dashboard`, `add_chart_to_dashboard`, `remove_chart_from_dashboard`, `list_dashboard_charts`, `add_live_value`
+- **Alerts and scheduled reports:** `create_alert`, `list_alerts`, `get_alert`, `update_alert`, `pause_alert`, `resume_alert`, `delete_alert`, `send_test_alert`, `list_alert_charts`, `list_alert_recipients`, `list_alert_deliveries`
+- **SDK setup and signing keys:** `init_sdk`, `list_keys`, `generate_key`, `create_key`, `toggle_key`, `delete_key`
+- **Workspace and members:** `list_organizations`, `get_organization`, `update_organization`, `list_members`, `add_member`, `update_member_role`, `remove_member`, `list_audit_logs`, `get_ai_provider`, `set_ai_provider`, `test_ai_provider`, `clear_ai_provider`, `set_eu_strict_mode`
+
 ## Install in Cursor
 
 1. Install **QueryPanel** from the Cursor Marketplace.
