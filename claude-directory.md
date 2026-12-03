@@ -69,6 +69,40 @@ The plugin package also ships the `claude-dashboard` skill
 dashboard from the organization's glossary and gold SQL, with every dataset bound to `execute_sql`.
 The remote connector listing itself carries no skills; users get the skill by installing the plugin.
 
+## Prerequisites
+
+- A QueryPanel account. Sign up at https://querypanel.io; a free tier is available.
+- A QueryPanel organization. Members with the viewer role can read datasources, charts and dashboards; creating or changing anything needs a member or admin role.
+- A Postgres, ClickHouse or BigQuery database that QueryPanel can reach. Use a read-only database user; Claude asks before it runs SQL.
+- To embed analytics in your own product: a React or Node.js app where the QueryPanel SDK can be installed.
+
+## Use cases
+
+### 1. Answer a data question with your own definitions
+Ask a business question in plain language. Claude searches the schema, uses your glossary and gold SQL so "active customer" means what your team agreed, writes and runs the SQL, and explains the result.
+
+> "Using QueryPanel, what was our monthly recurring revenue by plan for the last 6 months?"
+
+### 2. Build a live dashboard in Claude
+Claude agrees 3-6 metrics with you, runs each query, and builds a dashboard whose numbers are fetched live from QueryPanel when the page opens, never pasted in.
+
+> "Build me a Claude dashboard of weekly signups, activation rate and churn from our production datasource."
+
+### 3. Ship customer-facing analytics in your SaaS app
+Claude connects your datasource, syncs and annotates the schema, saves charts into a QueryPanel dashboard, and scaffolds the React embed or headless Node SDK in your codebase so each of your customers sees only their own data.
+
+> "Set up QueryPanel in this Next.js app: connect our Postgres, create a usage dashboard, and add the embed page with a server route for the embed token."
+
+### 4. Teach QueryPanel your business terms
+When an answer is wrong or a term is ambiguous, Claude saves the correct definition or query as glossary or gold SQL, so later answers (in Claude and in your embedded analytics) stay consistent.
+
+> "When we say 'active account' we mean an account with a login in the last 30 days. Save that to QueryPanel's glossary and re-run the churn query."
+
+### 5. Get alerted when a metric moves
+Claude creates an alert on a saved chart and sends a test delivery to your team.
+
+> "Alert the team by email when daily failed payments go above 50."
+
 ## Use cases and data handling
 
 - Configure an existing QueryPanel workspace and scaffold an SDK integration.
