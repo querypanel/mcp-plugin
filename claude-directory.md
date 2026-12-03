@@ -38,7 +38,7 @@ Until the listing is live, Claude Code users can install from the mirror directl
 ## Listing
 
 - Name: QueryPanel
-- Tagline: Build tenant-safe analytics with your AI agent (45 characters)
+- Tagline: Governed text-to-SQL and dashboards for your SaaS data (54 characters). Also the `description` in `plugin.json`, which the plugin listing uses as its one-liner.
 - Slug: `querypanel`
 - Categories: Developer Tools, Data and Analytics
 - Documentation: https://querypanel.io/auth.md
@@ -50,9 +50,17 @@ Until the listing is live, Claude Code users can install from the mirror directl
 
 ### Description
 
-QueryPanel lets your AI agent configure analytics for a SaaS product without bypassing your workspace permissions. Connect data sources, inspect schema context, generate and execute SQL, train business knowledge, and create charts or dashboards through one OAuth-protected MCP server.
+1132 characters (limit 2,000).
 
-The connector is designed for product and engineering teams building customer-facing analytics. Use `init_sdk` to scaffold QueryPanel's headful embed or headless Node SDK, then use the schema and chart tools to build analytics workflows. The server takes the workspace identity from the validated OAuth token, so tool arguments cannot switch organizations. Database credentials and private SDK keys are never returned by read tools.
+QueryPanel gives Claude a governed connection to your product database. Ask a question in plain language and Claude finds the right tables, writes SQL using your team's own metric definitions (glossary and gold SQL), runs it, and turns the result into a chart or dashboard you can embed in your SaaS app.
+
+What you can do:
+- Connect Postgres, ClickHouse or BigQuery, sync the schema, and annotate tables so answers use your business terms.
+- Generate and run SQL, then save the results as charts, dashboards and alerts.
+- Build a live dashboard in Claude with the bundled claude-dashboard skill, where every number is re-queried when the page opens.
+- Scaffold QueryPanel's React embed or headless Node SDK in your codebase with init_sdk, so your customers get the same analytics in your product.
+
+Built for multi-tenant SaaS: sign-in is OAuth, the workspace comes from the validated token so tool arguments cannot switch organizations, tenant isolation is enforced server-side, and database credentials and private SDK keys are never returned to the model. Write and delete tools are marked so Claude asks before changing anything.
 
 ## Skill: build a Claude dashboard
 

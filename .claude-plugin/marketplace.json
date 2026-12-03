@@ -9,7 +9,7 @@
     {
       "name": "querypanel",
       "source": "./",
-      "description": "Configure QueryPanel and build customer-facing analytics with OAuth.",
+      "description": "Governed text-to-SQL and dashboards for your SaaS data",
       "version": "1.2.0",
       "category": "data"
     }
