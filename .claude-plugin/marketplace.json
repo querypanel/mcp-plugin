@@ -1,0 +1,17 @@
+{
+  "name": "querypanel",
+  "owner": {
+    "name": "QueryPanel",
+    "email": "csaba.ivancza@querypanel.io"
+  },
+  "description": "Official QueryPanel plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "querypanel",
+      "source": "./",
+      "description": "Configure QueryPanel and build customer-facing analytics with OAuth.",
+      "version": "1.2.0",
+      "category": "data"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-# QueryPanel for Cursor and Grok Bot
+# QueryPanel
 
-Use QueryPanel's official remote MCP server to configure a workspace, connect and document data sources, generate SQL, and build customer-facing charts and dashboards.
+Use QueryPanel's official remote MCP server to configure a workspace, connect and document data sources, generate SQL, and build customer-facing charts and dashboards from Claude, Cursor, or Grok Bot.
 
 The plugin connects to:
 
@@ -8,7 +8,31 @@ The plugin connects to:
 https://mcp.querypanel.io/mcp
 ```
 
-It uses QueryPanel OAuth. Do not configure a database password, private SDK key, tenant identifier, or static API token in Cursor or Grok Bot.
+It uses QueryPanel OAuth. Do not configure a database password, private SDK key, tenant identifier, or static API token in the client.
+
+## What the plugin contains
+
+- **QueryPanel MCP server** (remote, Streamable HTTP, OAuth). It reads and writes your QueryPanel workspace: datasources, schema knowledge, SQL generation and execution, charts, dashboards, alerts, SDK keys, and members. Every request goes to `mcp.querypanel.io` and nowhere else.
+- **`claude-dashboard` skill**: builds a live Claude dashboard from your organization's glossary and gold SQL, with every dataset bound to `execute_sql`.
+
+The plugin runs no local code, hooks, or package installs.
+
+## Install in Claude Code
+
+```text
+/plugin install querypanel --marketplace querypanel/mcp-plugin
+```
+
+On older Claude Code versions, add the marketplace first:
+
+```text
+/plugin marketplace add querypanel/mcp-plugin
+/plugin install querypanel@querypanel
+```
+
+Then run `/mcp`, select **querypanel**, and sign in to approve the QueryPanel OAuth consent screen for your workspace. The skill is available as `/querypanel:claude-dashboard`.
+
+On claude.ai and Claude Desktop, add **QueryPanel** from the connectors directory instead.
 
 ## Install in Cursor
 
@@ -66,9 +90,11 @@ query sessions.
 This repository contains only the Marketplace connector for the hosted QueryPanel MCP server; it does not include the server implementation. The package root includes:
 
 ```text
+├── .claude-plugin/marketplace.json
 ├── .claude-plugin/plugin.json
 ├── .cursor-plugin/plugin.json
 ├── .mcp.json
+├── assets/icon.png
 ├── assets/querypanel.svg
 ├── mcp.json
 ├── skills/claude-dashboard/SKILL.md

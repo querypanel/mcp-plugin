@@ -1,7 +1,7 @@
 {
   "name": "querypanel",
   "displayName": "QueryPanel",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Configure QueryPanel and build customer-facing analytics with OAuth.",
   "author": {
     "name": "QueryPanel",
@@ -10,6 +10,14 @@
   "homepage": "https://querypanel.io",
   "repository": "https://github.com/querypanel/mcp-plugin",
   "license": "MIT",
-  "keywords": ["analytics", "mcp", "sql", "dashboards"],
-  "mcpServers": "./.mcp.json"
+  "keywords": [
+    "analytics",
+    "sql",
+    "dashboards",
+    "embedded-analytics",
+    "text-to-sql"
+  ],
+  "mcpServers": "./.mcp.json",
+  "privacyPolicyUrl": "https://querypanel.io/legal/privacy",
+  "icon": "./assets/icon.png"
 }

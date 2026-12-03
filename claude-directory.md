@@ -1,10 +1,31 @@
-# Claude Connectors Directory submission
+# Claude directory submission
 
-This file is the source copy for the remote QueryPanel connector. Submit it in Claude.ai organization settings. A Team or Enterprise organization is required, and the submitter needs Directory access (Owners have it by default). Claude does not accept a repository manifest for a remote connector.
+QueryPanel is listed in two parts, both from the developer portal at https://claude.ai/directory/manage (**Submit new**). A Team or Enterprise organization is required, and the submitter needs Directory access (Owners have it by default).
+
+1. **MCP connector**: the remote server below. This is what claude.ai and Claude Desktop users add. Claude does not accept a repository manifest for a remote connector.
+2. **Plugin bundle**: this folder (`.claude-plugin/plugin.json`, the MCP server, and the `claude-dashboard` skill). Once approved it appears in Claude Code's official `claude-plugins-official` marketplace and in the claude.ai directory. Anthropic asks for both when a plugin references a server you run.
 
 Shared reviewer prompts: [reviewer-tests.md](./reviewer-tests.md).
 
 Portal field limits: server name 100 characters, tagline 55, description 2,000. The slug is permanent after publish. This connector has no MCP App UI, so do not upload carousel screenshots.
+
+## Plugin bundle
+
+Docs: https://claude.com/docs/plugins/submit and https://claude.com/docs/plugins/pre-submission-checklist
+
+- Repository: `querypanel/mcp-plugin` (public mirror; push it first with `pnpm subtree:push:mcp-plugin`). Plugin path: empty (the plugin is at the mirror root). Branch: `main`.
+  - Alternative: `querypanel/querypanel-mono` with plugin path `mcp/marketplace`. The portal can validate a private repo, but publishing needs it public, so use the mirror.
+- Connect GitHub on claude.ai in the submitting organization with an account that can push to the repository.
+- Before submitting, run `claude plugin validate mcp/marketplace` and the portal's **Validate**. Fix anything marked **Blocking**.
+- Data handling: reads/stores QueryPanel workspace data only through the declared connector `mcp.querypanel.io`; no other destinations; not for people under 18.
+- Keep **GitHub push webhook** on, and raise `version` in `.claude-plugin/plugin.json` with every release.
+
+Until the listing is live, Claude Code users can install from the mirror directly:
+
+```text
+/plugin marketplace add querypanel/mcp-plugin
+/plugin install querypanel@querypanel
+```
 
 ## Connection
 
