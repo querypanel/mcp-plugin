@@ -87,16 +87,4 @@ query sessions.
 
 ## Package contents
 
-This repository contains only the Marketplace connector for the hosted QueryPanel MCP server; it does not include the server implementation. The package root includes:
-
-```text
-├── .claude-plugin/marketplace.json
-├── .claude-plugin/plugin.json
-├── .cursor-plugin/plugin.json
-├── .mcp.json
-├── assets/icon.png
-├── assets/querypanel.svg
-├── mcp.json
-├── skills/claude-dashboard/SKILL.md
-└── README.md
-```
+This repository contains only the Marketplace connector for the hosted QueryPanel MCP server; it does not include the server implementation. It holds the Claude Code and Cursor plugin manifests, the MCP server configuration (a single remote URL), the `claude-dashboard` skill, the QueryPanel logo, and this README. There are no scripts, hooks, or executables.

@@ -46,7 +46,7 @@ Until the listing is live, Claude Code users can install from the mirror directl
 - Support: csaba.ivancza@querypanel.io
 - Company: QueryPanel
 - Website: https://querypanel.io
-- Icon: `assets/querypanel.svg`
+- Icon: the QueryPanel logo PNG in the plugin's .claude-plugin folder (1024 x 1024)
 
 ### Description
 

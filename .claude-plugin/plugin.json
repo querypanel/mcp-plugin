@@ -18,6 +18,5 @@
     "text-to-sql"
   ],
   "mcpServers": "./.mcp.json",
-  "privacyPolicyUrl": "https://querypanel.io/legal/privacy",
-  "icon": "./assets/icon.png"
+  "privacyPolicyUrl": "https://querypanel.io/legal/privacy"
 }
