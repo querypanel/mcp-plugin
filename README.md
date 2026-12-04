@@ -1,5 +1,7 @@
 # QueryPanel
 
+[![QueryPanel MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.querypanel/querypanel/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.querypanel/querypanel)
+
 Use QueryPanel's official remote MCP server to configure a workspace, connect and document data sources, generate SQL, and build customer-facing charts and dashboards from Claude, Cursor, or Grok Bot.
 
 The plugin connects to:
