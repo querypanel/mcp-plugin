@@ -9,7 +9,13 @@
   "homepage": "https://querypanel.io",
   "repository": "https://github.com/querypanel/mcp-plugin",
   "license": "MIT",
-  "keywords": ["analytics", "mcp", "sql", "dashboards"],
+  "keywords": [
+    "analytics",
+    "mcp",
+    "sql",
+    "dashboards"
+  ],
   "logo": "assets/querypanel.svg",
-  "mcpServers": "mcp.json"
+  "mcpServers": "mcp.json",
+  "skills": "./plugins/querypanel/skills/"
 }

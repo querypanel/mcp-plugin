@@ -4,8 +4,7 @@
   "version": "1.2.0",
   "description": "Governed text-to-SQL and dashboards for your SaaS data",
   "author": {
-    "name": "QueryPanel",
-    "email": "csaba.ivancza@querypanel.io"
+    "name": "QueryPanel"
   },
   "homepage": "https://querypanel.io",
   "repository": "https://github.com/querypanel/mcp-plugin",
@@ -17,6 +16,11 @@
     "embedded-analytics",
     "text-to-sql"
   ],
-  "mcpServers": "./.mcp.json",
+  "mcpServers": {
+    "querypanel": {
+      "type": "http",
+      "url": "https://mcp.querypanel.io/mcp"
+    }
+  },
   "privacyPolicyUrl": "https://querypanel.io/legal/privacy"
 }
